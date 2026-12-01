@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احجزها | جامعة سرت</title>
+<style>
+:root{--bg:#111;--panel:#1c1b18;--gold:#e0bd5d;--gold2:#f1d98e;--muted:#aaa18d;--line:#403821;--text:#f6f1e5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}
+.top,.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.top{padding:17px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{color:var(--gold2);font-weight:bold}
+.brand small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.title{text-align:left}
+.title h1{margin:0;font-size:25px}
+.title p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.login{max-width:440px;margin:9vh auto;padding:24px}
+.panel{padding:18px}
+.login h2,.panel h2{margin:0 0 8px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.field{margin:12px 0}
+.field label{display:block;color:#d1c59e;font-size:13px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:11px;border-radius:8px;background:#101010;border:1px solid #51482f;color:white}
+.btn{border:0;border-radius:8px;padding:11px 16px;background:linear-gradient(135deg,var(--gold2),#b88a32);font-weight:bold;color:#19150a;cursor:pointer}
+.btn.dark{background:#322a19;border:1px solid #715b29;color:var(--gold2)}
+.btn.red{background:#472621;color:#ffb6a9}
+.full{width:100%}
+.creds,.notice{padding:11px;border-radius:9px;background:#292316;border:1px solid #57451f;color:#e0cf9b;font-size:12px;line-height:1.8;margin-top:14px}
+.hidden{display:none!important}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:10px 14px;border-radius:9px;background:#1e1d1a;color:#ddd2b8;border:1px solid var(--line);cursor:pointer}
+.tab.active{background:#423619;color:var(--gold2);border-color:#8e7131}
+.who{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stat{padding:13px}
+.stat small{color:var(--muted)}
+.stat b{display:block;color:var(--gold2);font-size:25px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.page{display:none}
+.page.active{display:block}
+.list{display:grid;gap:9px}
+.item{padding:12px;border:1px solid #403a2b;background:#151512;border-radius:9px}
+.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.itemhead b{font-size:14px}
+.meta{color:var(--muted);font-size:12px;line-height:1.8;margin-top:7px}
+.badge{padding:5px 9px;border-radius:20px;font-size:11px}
+.pending{background:#45391c;color:var(--gold2)}
+.approved{background:#263c28;color:#b7e0b7}
+.rejected{background:#452421;color:#f0aaa0}
+.actions{display:flex;gap:8px;margin-top:10px}
+.tablewrap{overflow:auto}
+.table{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:620px}
+.table th{background:#302a1c;color:#e2d4a7;padding:10px;font-size:13px}
+.table td{background:#151512;text-align:center;padding:10px;font-size:12px}
+.table td:first-child{text-align:right;font-weight:bold}
+.slot{display:block;padding:7px;background:#292822;border-radius:7px;color:#ccc}
+.slot.busy{background:#51411e;color:#f1d98e}
+.slot.pending{background:#473919;color:#edcd6d}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.footer{text-align:center;color:#746d5d;font-size:12px;margin:18px}
+@media(max-width:750px){.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.title h1{font-size:19px}.stats{gap:7px}.stat{padding:10px}}
+</style>
+</head>
+<body>
+
+<div id="login" class="panel login">
+  <div class="brand">جامعة سرت <small>مبادرة آفاق</small></div>
+  <h2 style="margin-top:20px">تسجيل الدخول إلى احجزها</h2>
+  <p class="muted">أدخل حساب التجربة لعرض الصفحة المناسبة لكل مستخدم.</p>
+  <div class="field">
+    <label>اسم المستخدم</label>
+    <input id="username" placeholder="admin أو faculty أو student">
+  </div>
+  <div class="field">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" placeholder="كلمة المرور">
+  </div>
+  <button class="btn full" onclick="login()">دخول</button>
+  <div class="creds">
+    <b>حسابات العرض:</b><br>
+    المسؤول: admin / admin123<br>
+    عضو هيئة التدريس: faculty / faculty123<br>
+    الطالب: student / student123
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <header class="top">
+    <div class="brand">جامعة سرت <small>مبادرة آفاق</small></div>
+    <div class="title"><h1>احجزها</h1><p>نظام تنظيم القاعات والمحاضرات</p></div>
+  </header>
+
+  <div class="bar">
+    <nav id="tabs" class="tabs"></nav>
+    <div class="who"><span id="who"></span> <button class="btn dark" onclick="logout()">خروج</button></div>
+  </div>
+
+  <div class="notice">نسخة W3Schools تجريبية: تحفظ الحجوزات في المتصفح على هذا الجهاز فقط.</div>
+
+  <div class="stats">
+    <div class="stat"><small>القاعات</small><b>6</b></div>
+    <div class="stat"><small>حجوزات اليوم</small><b id="count">0</b></div>
+    <div class="stat"><small>بانتظار الموافقة</small><b id="pendingCount">0</b></div>
+    <div class="stat"><small>فترات المحاضرات</small><b>4</b></div>
+  </div>
+
+  <section id="bookingPage" class="page">
+    <div class="two">
+      <div class="panel">
+        <h2>طلب حجز قاعة</h2>
+        <p class="muted">اختر الكلية والمادة والموعد والقاعة.</p>
+        <div class="grid">
+          <div class="field"><label>الكلية</label><select id="college" onchange="updateCourses()"></select></div>
+          <div class="field"><label>المادة</label><select id="course"></select></div>
+          <div class="field"><label>التاريخ</label><input id="date" type="date"></div>
+          <div class="field">
+            <label>الفترة</label>
+            <select id="slot">
+              <option>9–11</option><option>11–1</option>
+              <option>1–3</option><option>3–5</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label>القاعة</label><select id="room"></select>
+          </div>
+        </div>
+        <button class="btn" onclick="makeBooking()">إرسال طلب الحجز</button>
+        <h3 class="muted" style="margin-top:20px">توفر القاعات</h3>
+        <div id="rooms" class="grid"></div>
+      </div>
+      <div class="panel">
+        <h2>حجوزاتي</h2>
+        <div id="myBookings" class="list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedulePage" class="page">
+    <div class="panel">
+      <h2>جدول المحاضرات</h2>
+      <p class="muted">الفترات: 9–11، 11–1، 1–3، 3–5.</p>
+      <div id="adminCollegeField" class="field hidden" style="max-width:300px">
+        <label>الكلية</label>
+        <select id="scheduleCollege" onchange="renderSchedule()"></select>
+      </div>
+      <div class="field" style="max-width:300px">
+        <label>التاريخ</label>
+        <input id="scheduleDate" type="date" onchange="render()">
+      </div>
+      <div id="schedule" class="tablewrap"></div>
+    </div>
+  </section>
+
+  <section id="adminPage" class="page">
+    <div class="panel">
+      <h2>إدارة طلبات الحجز</h2>
+      <p class="muted">راجع الطلبات المعلّقة ثم وافق عليها أو ارفضها.</p>
+      <div id="requests" class="list"></div>
+    </div>
+  </section>
+
+  <div class="footer">نموذج أولي لمبادرة آفاق • جامعة سرت</div>
+</div>
+
+<script>
+const colleges={
+  'كلية تقنية المعلومات':['قواعد البيانات','مبادئ البرمجة','شبكات الحاسوب'],
+  'كلية الهندسة':['الرسم الهندسي','أساسيات الكهرباء','ميكانيكا المواد'],
+  'كلية الاقتصاد':['إدارة المشاريع','مبادئ المحاسبة','اقتصاد كلي'],
+  'كلية العلوم':['الرياضيات العامة','فيزياء عامة','كيمياء عامة'],
+  'كلية الآداب':['اللغة العربية','علم الاجتماع','اللغة الإنجليزية']
+};
+
+const roomNames=['قاعة 101','قاعة 102','قاعة 201','قاعة 202','مختبر 1','مختبر 2'];
+const periods=['9–11','11–1','1–3','3–5'];
+
+const users={
+  admin:{password:'admin123',name:'مسؤول النظام',role:'admin'},
+  faculty:{password:'faculty123',name:'عضو هيئة تدريس',role:'faculty',college:'كلية تقنية المعلومات'},
+  student:{password:'student123',name:'طالب تجريبي',role:'student',college:'كلية تقنية المعلومات'}
+};
+
+let user=null;
+
+const today=()=>{
+  let d=new Date();
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+
+let bookings=JSON.parse(localStorage.getItem('ahjizhaBookings')||'null');
+
+if(!bookings){
+  bookings=[
+    {id:1,college:'كلية تقنية المعلومات',course:'قواعد البيانات',date:today(),slot:'9–11',room:'قاعة 101',requester:'عضو هيئة تدريس',status:'approved'},
+    {id:2,college:'كلية الهندسة',course:'الرسم الهندسي',date:today(),slot:'11–1',room:'مختبر 1',requester:'عضو هيئة تدريس',status:'pending'}
+  ];
+  save();
+}
+
+function save(){
+  localStorage.setItem('ahjizhaBookings',JSON.stringify(bookings));
+}
+
+function login(){
+  let name=document.getElementById('username').value.trim();
+  let pass=document.getElementById('password').value;
+  let found=users[name];
+
+  if(!found||found.password!==pass){
+    alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+    return;
+  }
+
+  user={username:name,...found};
+  showApp();
+}
+
+function showApp(){
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+
+  document.getElementById('who').textContent=user.name+' — '+
+    (user.role==='admin'?'مسؤول':user.role==='faculty'?'عضو هيئة تدريس':'طالب');
+
+  let items=user.role==='admin'
+    ?[['adminPage','إدارة الطلبات'],['schedulePage','جدول المحاضرات']]
+    :user.role==='faculty'
+      ?[['bookingPage','طلب حجز'],['schedulePage','جدول المحاضرات']]
+      :[['schedulePage','جدول المحاضرات']];
+
+  document.getElementById('tabs').innerHTML=items.map((x,i)=>
+    `<button class="tab ${i===0?'active':''}" onclick="showPage('${x[0]}',this)">${x[1]}</button>`
+  ).join('');
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(items[0][0]).classList.add('active');
+
+  document.getElementById('college').innerHTML=Object.keys(colleges)
+    .map(c=>`<option>${c}</option>`).join('');
+
+  document.getElementById('college').value=user.college||Object.keys(colleges)[0];
+
+  document.getElementById('scheduleCollege').innerHTML=Object.keys(colleges)
+    .map(c=>`<option>${c}</option>`).join('');
+
+  document.getElementById('adminCollegeField').classList.toggle('hidden',user.role!=='admin');
+
+  document.getElementById('date').value=today();
+  document.getElementById('date').min=today();
+  document.getElementById('scheduleDate').value=today();
+  document.getElementById('scheduleDate').min=today();
+
+  updateCourses();
+  render();
+}
+
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  button.classList.add('active');
+  render();
+}
+
+function logout(){
+  user=null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  document.getElementById('password').value='';
+}
+
+function updateCourses(){
+  let c=document.getElementById('college').value;
+  document.getElementById('course').innerHTML=(colleges[c]||[])
+    .map(x=>`<option>${x}</option>`).join('');
+  renderRooms();
+}
+
+function isBusy(room,date,slot,ignoreId){
+  return bookings.some(b=>
+    b.id!==ignoreId&&b.room===room&&b.date===date&&b.slot===slot&&b.status!=='rejected'
+  );
+}
+
+function makeBooking(){
+  let room=document.getElementById('room').value;
+
+  if(!room)return alert('لا توجد قاعة متاحة لهذه الفترة');
+
+  if(isBusy(room,document.getElementById('date').value,document.getElementById('slot').value)){
+    return alert('القاعة محجوزة، اختر قاعة أخرى');
+  }
+
+  bookings.unshift({
+    id:Date.now(),
+    college:document.getElementById('college').value,
+    course:document.getElementById('course').value,
+    date:document.getElementById('date').value,
+    slot:document.getElementById('slot').value,
+    room,
+    requester:user.name,
+    status:'pending'
+  });
+
+  save();
+  render();
+  alert('تم إرسال الطلب للموافقة');
+}
+
+function decide(id,status){
+  let b=bookings.find(x=>x.id===id);
+
+  if(status==='approved'&&isBusy(b.room,b.date,b.slot,b.id)){
+    return alert('هناك حجز آخر لهذه القاعة في الفترة نفسها');
+  }
+
+  b.status=status;
+  save();
+  render();
+}
+
+function badge(s){
+  return `<span class="badge ${s}">${
+    s==='approved'?'مقبول':s==='pending'?'بانتظار الموافقة':'مرفوض'
+  }</span>`;
+}
+
+function bookingCard(b,admin){
+  return `<div class="item">
+    <div class="itemhead"><b>${b.course}</b>${badge(b.status)}</div>
+    <div class="meta">${b.college}<br>${b.room} • ${b.date} • ${b.slot}<br>مقدم الطلب: ${b.requester}</div>
+    ${admin&&b.status==='pending'?`
+      <div class="actions">
+        <button class="btn" onclick="decide(${b.id},'approved')">موافقة</button>
+        <button class="btn red" onclick="decide(${b.id},'rejected')">رفض</button>
+      </div>`:''}
+  </div>`;
+}
+
+function renderRooms(){
+  if(!user||user.role!=='faculty')return;
+
+  let date=document.getElementById('date').value;
+  let slot=document.getElementById('slot').value;
+  let free=roomNames.filter(r=>!isBusy(r,date,slot));
+
+  document.getElementById('room').innerHTML=free.map(r=>`<option>${r}</option>`).join('');
+
+  document.getElementById('rooms').innerHTML=roomNames.map(r=>
+    `<div class="item"><b>${r}</b>
+      <div class="meta">${isBusy(r,date,slot)?'محجوزة':'متاحة'}</div>
+    </div>`
+  ).join('');
+}
+
+function render(){
+  if(!user)return;
+
+  document.getElementById('count').textContent=
+    bookings.filter(b=>b.date===today()&&b.status==='approved').length;
+
+  document.getElementById('pendingCount').textContent=
+    bookings.filter(b=>b.status==='pending').length;
+
+  if(user.role==='faculty'){
+    let own=bookings.filter(b=>b.requester===user.name);
+    document.getElementById('myBookings').innerHTML=own.length
+      ?own.map(b=>bookingCard(b,false)).join('')
+      :'<div class="empty">لا توجد حجوزات بعد</div>';
+    renderRooms();
+  }
+
+  if(user.role==='admin'){
+    document.getElementById('requests').innerHTML=bookings.length
+      ?bookings.map(b=>bookingCard(b,true)).join('')
+      :'<div class="empty">لا توجد طلبات</div>';
+  }
+
+  renderSchedule();
+}
+
+function renderSchedule(){
+  if(!user)return;
+
+  let collegeName=user.role==='admin'
+    ?(document.getElementById('scheduleCollege').value||Object.keys(colleges)[0])
+    :user.college;
+
+  let dateValue=document.getElementById('scheduleDate').value||today();
+
+  let html=`<table class="table">
+    <thead><tr><th>المادة — ${collegeName}</th>${periods.map(p=>`<th>${p}</th>`).join('')}</tr></thead>
+    <tbody>`;
+
+  for(let c of colleges[collegeName]||[]){
+    html+=`<tr><td>${c}</td>`+periods.map(p=>{
+      let b=bookings.find(x=>
+        x.college===collegeName&&x.course===c&&x.date===dateValue&&x.slot===p&&x.status!=='rejected'
+      );
+
+      return `<td><span class="slot ${b?(b.status==='pending'?'pending':'busy'):''}">
+        ${b?b.room+(b.status==='pending'?' — بانتظار الموافقة':' — محجوزة'):'متاح'}
+      </span></td>`;
+    }).join('')+'</tr>';
+  }
+
+  html+='</tbody></table>';
+  document.getElementById('schedule').innerHTML=html;
+}
+
+document.getElementById('slot').addEventListener('change',renderRooms);
+document.getElementById('date').addEventListener('change',renderRooms);
+</script>
+</body>
+</html>
